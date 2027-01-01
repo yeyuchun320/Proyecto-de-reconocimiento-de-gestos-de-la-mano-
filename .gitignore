@@ -1,0 +1,50 @@
+﻿# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Editores
+.vscode/
+.idea/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos temporales
+*.log
+*.tmp
+
+# Dataset original: no publicar por privacidad
+dataset_v2/
+
+# Detector auxiliar no utilizado por la aplicación principal
+detector/
+
+# Aplicaciones experimentales
+/app/app_gradio*.py
+/app/app_local.py
+
+# Notebook original pendiente de anonimización
+/Proyecto_Gestos_Yuchun_Ye_Wang_final.ipynb
+
+# Documentos duplicados: publicar únicamente los de docs/
+/Informe_lab6_gesto_mano.pdf
+/informe_gestos.tex
+/Propuesta_de_Proyecto_Individual___Aprendizaje_Profundo.pdf
+
+# Copia auxiliar de resultados
+/resultados_publicos/
+
+# Resultados originales sin anonimizar
+/resultados/estatico/*.csv
+/resultados/estatico/*.json
+
+# Checkpoints y figuras pendientes de revisión
+/resultados/estatico/modelos/
+/resultados/estatico/figuras/

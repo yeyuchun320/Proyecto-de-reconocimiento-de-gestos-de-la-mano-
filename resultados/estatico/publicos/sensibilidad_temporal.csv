@@ -1,0 +1,211 @@
+modelo,entrada,semilla,condicion,f1,cambian,delta_prob
+CNN,completa,42,original,0.7696969696969697,0.0,0.0
+CNN,completa,42,todos los frames,0.7696969696969697,0.0,0.018776415
+CNN,completa,42,solo neutros,0.7746031746031745,0.1111111111111111,0.048330214
+CNN,completa,1,original,0.9440559440559442,0.0,0.0
+CNN,completa,1,todos los frames,0.9440559440559442,0.0,0.005465474
+CNN,completa,1,solo neutros,0.9440559440559442,0.0,0.013634066
+CNN,completa,2,original,1.0,0.0,0.0
+CNN,completa,2,todos los frames,1.0,0.0,0.007457018
+CNN,completa,2,solo neutros,1.0,0.0,0.010433725
+CNN,completa,3,original,0.8885003885003885,0.0,0.0
+CNN,completa,3,todos los frames,0.8885003885003885,0.0,0.01444368
+CNN,completa,3,solo neutros,0.8885003885003885,0.0,0.036564298
+CNN,completa,4,original,0.9440559440559442,0.0,0.0
+CNN,completa,4,todos los frames,0.8857142857142857,0.05555555555555555,0.020136857
+CNN,completa,4,solo neutros,0.8857142857142857,0.05555555555555555,0.034040492
+CNN-RNN,completa,42,original,0.9440559440559442,0.0,0.0
+CNN-RNN,completa,42,invertida,0.8857142857142857,0.05555555555555555,0.045218114
+CNN-RNN,completa,42,solo finales,0.9440559440559442,0.0,0.00013152826
+CNN-RNN,completa,42,solo neutros,0.9440559440559442,0.0,0.02215404
+CNN-RNN,completa,42,último repetido,0.9440559440559442,0.0,0.00016767535
+CNN-RNN,completa,42,barajada,0.944055944055944,0.0,0.0069941073
+CNN-RNN,completa,1,original,0.9440559440559442,0.0,0.0
+CNN-RNN,completa,1,invertida,0.9440559440559442,0.0,0.0013310043
+CNN-RNN,completa,1,solo finales,0.9440559440559442,0.0,0.00020971765
+CNN-RNN,completa,1,solo neutros,0.9440559440559442,0.0,0.0011797567
+CNN-RNN,completa,1,último repetido,0.9440559440559442,0.0,0.00028027588
+CNN-RNN,completa,1,barajada,0.944055944055944,0.0,0.0008809787
+CNN-RNN,completa,2,original,1.0,0.0,0.0
+CNN-RNN,completa,2,invertida,1.0,0.0,3.3794757e-05
+CNN-RNN,completa,2,solo finales,1.0,0.0,5.0659474e-07
+CNN-RNN,completa,2,solo neutros,1.0,0.0,0.0005362063
+CNN-RNN,completa,2,último repetido,1.0,0.0,4.940014e-07
+CNN-RNN,completa,2,barajada,1.0,0.0,8.714861e-05
+CNN-RNN,completa,3,original,0.8311688311688311,0.0,0.0
+CNN-RNN,completa,3,invertida,0.8885003885003885,0.05555555555555555,0.04379244
+CNN-RNN,completa,3,solo finales,0.7634920634920634,0.05555555555555555,0.0010085846
+CNN-RNN,completa,3,solo neutros,0.8885003885003885,0.05555555555555555,0.03523989
+CNN-RNN,completa,3,último repetido,0.7634920634920634,0.05555555555555555,0.0015663365
+CNN-RNN,completa,3,barajada,0.854101454101454,0.02222222222222222,0.02005762
+CNN-RNN,completa,4,original,0.9440559440559442,0.0,0.0
+CNN-RNN,completa,4,invertida,0.8857142857142857,0.05555555555555555,0.037629727
+CNN-RNN,completa,4,solo finales,0.9440559440559442,0.0,1.8720231e-05
+CNN-RNN,completa,4,solo neutros,0.8857142857142857,0.05555555555555555,0.037005622
+CNN-RNN,completa,4,último repetido,0.9440559440559442,0.0,2.6458405e-05
+CNN-RNN,completa,4,barajada,0.9207192807192808,0.02222222222222222,0.014611525
+CNN-LSTM,completa,42,original,0.9440559440559442,0.0,0.0
+CNN-LSTM,completa,42,invertida,0.9440559440559442,0.0,0.0030414185
+CNN-LSTM,completa,42,solo finales,0.9440559440559442,0.0,0.00033671805
+CNN-LSTM,completa,42,solo neutros,0.8857142857142857,0.05555555555555555,0.03283415
+CNN-LSTM,completa,42,último repetido,0.9440559440559442,0.0,0.00041584068
+CNN-LSTM,completa,42,barajada,0.944055944055944,0.0,0.00077850104
+CNN-LSTM,completa,1,original,0.9440559440559442,0.0,0.0
+CNN-LSTM,completa,1,invertida,0.9440559440559442,0.0,0.00085931167
+CNN-LSTM,completa,1,solo finales,0.9440559440559442,0.0,0.0017612898
+CNN-LSTM,completa,1,solo neutros,0.9440559440559442,0.0,0.0008859048
+CNN-LSTM,completa,1,último repetido,0.9440559440559442,0.0,0.005359005
+CNN-LSTM,completa,1,barajada,0.944055944055944,0.0,0.0004794364
+CNN-LSTM,completa,2,original,1.0,0.0,0.0
+CNN-LSTM,completa,2,invertida,1.0,0.0,4.4330445e-05
+CNN-LSTM,completa,2,solo finales,1.0,0.0,3.0086536e-05
+CNN-LSTM,completa,2,solo neutros,1.0,0.0,9.620176e-05
+CNN-LSTM,completa,2,último repetido,1.0,0.0,9.2666975e-05
+CNN-LSTM,completa,2,barajada,1.0,0.0,3.3150707e-05
+CNN-LSTM,completa,3,original,0.9440559440559442,0.0,0.0
+CNN-LSTM,completa,3,invertida,0.9440559440559442,0.0,0.007506088
+CNN-LSTM,completa,3,solo finales,0.9440559440559442,0.0,0.008744003
+CNN-LSTM,completa,3,solo neutros,0.9440559440559442,0.0,0.011492485
+CNN-LSTM,completa,3,último repetido,0.9440559440559442,0.0,0.008262151
+CNN-LSTM,completa,3,barajada,0.944055944055944,0.0,0.0028806657
+CNN-LSTM,completa,4,original,0.9440559440559442,0.0,0.0
+CNN-LSTM,completa,4,invertida,0.8857142857142857,0.05555555555555555,0.019337945
+CNN-LSTM,completa,4,solo finales,0.9440559440559442,0.0,0.0009350226
+CNN-LSTM,completa,4,solo neutros,0.8857142857142857,0.05555555555555555,0.036088657
+CNN-LSTM,completa,4,último repetido,0.9440559440559442,0.0,0.0009389881
+CNN-LSTM,completa,4,barajada,0.944055944055944,0.0,0.00067138555
+CNN-Transformer,completa,42,original,0.9440559440559442,0.0,0.0
+CNN-Transformer,completa,42,invertida,0.9440559440559442,0.0,0.0023281707
+CNN-Transformer,completa,42,solo finales,0.9440559440559442,0.0,0.0013183653
+CNN-Transformer,completa,42,solo neutros,0.888888888888889,0.05555555555555555,0.023196617
+CNN-Transformer,completa,42,último repetido,0.9440559440559442,0.0,0.0018158273
+CNN-Transformer,completa,42,barajada,0.944055944055944,0.0,0.0007735911
+CNN-Transformer,completa,1,original,0.9440559440559442,0.0,0.0
+CNN-Transformer,completa,1,invertida,0.9440559440559442,0.0,4.7003312e-05
+CNN-Transformer,completa,1,solo finales,0.9440559440559442,0.0,0.0002465755
+CNN-Transformer,completa,1,solo neutros,0.9440559440559442,0.0,0.00033530095
+CNN-Transformer,completa,1,último repetido,0.9440559440559442,0.0,0.0013809444
+CNN-Transformer,completa,1,barajada,0.944055944055944,0.0,2.9501407e-05
+CNN-Transformer,completa,2,original,1.0,0.0,0.0
+CNN-Transformer,completa,2,invertida,1.0,0.0,2.9214716e-06
+CNN-Transformer,completa,2,solo finales,1.0,0.0,1.6883543e-05
+CNN-Transformer,completa,2,solo neutros,1.0,0.0,2.4996009e-05
+CNN-Transformer,completa,2,último repetido,1.0,0.0,2.4598245e-05
+CNN-Transformer,completa,2,barajada,1.0,0.0,1.8626986e-06
+CNN-Transformer,completa,3,original,0.8885003885003885,0.0,0.0
+CNN-Transformer,completa,3,invertida,0.8885003885003885,0.0,0.00032421236
+CNN-Transformer,completa,3,solo finales,0.8311688311688311,0.05555555555555555,0.011147533
+CNN-Transformer,completa,3,solo neutros,0.8885003885003885,0.0,0.026079359
+CNN-Transformer,completa,3,último repetido,0.8311688311688311,0.05555555555555555,0.012168785
+CNN-Transformer,completa,3,barajada,0.8885003885003885,0.0,0.00043628138
+CNN-Transformer,completa,4,original,0.9440559440559442,0.0,0.0
+CNN-Transformer,completa,4,invertida,0.9440559440559442,0.0,3.7276166e-06
+CNN-Transformer,completa,4,solo finales,0.9440559440559442,0.0,6.465984e-05
+CNN-Transformer,completa,4,solo neutros,0.8857142857142857,0.05555555555555555,0.037784547
+CNN-Transformer,completa,4,último repetido,0.9440559440559442,0.0,0.0007984237
+CNN-Transformer,completa,4,barajada,0.944055944055944,0.0,1.42739345e-05
+CNN,roi,42,original,0.9440559440559442,0.0,0.0
+CNN,roi,42,todos los frames,0.8820512820512821,0.05555555555555555,0.014122912
+CNN,roi,42,solo neutros,0.8820512820512821,0.05555555555555555,0.034104396
+CNN,roi,1,original,1.0,0.0,0.0
+CNN,roi,1,todos los frames,1.0,0.0,0.0018717304
+CNN,roi,1,solo neutros,1.0,0.0,0.0029485922
+CNN,roi,2,original,1.0,0.0,0.0
+CNN,roi,2,todos los frames,1.0,0.0,0.0032346891
+CNN,roi,2,solo neutros,1.0,0.0,0.0070488956
+CNN,roi,3,original,0.9440559440559441,0.0,0.0
+CNN,roi,3,todos los frames,0.8885003885003885,0.05555555555555555,0.008123039
+CNN,roi,3,solo neutros,0.8885003885003885,0.05555555555555555,0.019496499
+CNN,roi,4,original,0.9440559440559441,0.0,0.0
+CNN,roi,4,todos los frames,0.9440559440559441,0.0,0.011517722
+CNN,roi,4,solo neutros,0.9440559440559441,0.0,0.030494155
+CNN-RNN,roi,42,original,0.9440559440559442,0.0,0.0
+CNN-RNN,roi,42,invertida,0.9440559440559442,0.0,0.023108367
+CNN-RNN,roi,42,solo finales,0.9440559440559442,0.0,0.00031251894
+CNN-RNN,roi,42,solo neutros,0.9440559440559442,0.0,0.0131221935
+CNN-RNN,roi,42,último repetido,0.9440559440559442,0.0,0.00037057544
+CNN-RNN,roi,42,barajada,0.944055944055944,0.0,0.0069545
+CNN-RNN,roi,1,original,1.0,0.0,0.0
+CNN-RNN,roi,1,invertida,1.0,0.0,0.002316888
+CNN-RNN,roi,1,solo finales,1.0,0.0,3.983641e-05
+CNN-RNN,roi,1,solo neutros,1.0,0.0,0.0026254295
+CNN-RNN,roi,1,último repetido,1.0,0.0,5.52033e-05
+CNN-RNN,roi,1,barajada,1.0,0.0,0.0013712256
+CNN-RNN,roi,2,original,1.0,0.0,0.0
+CNN-RNN,roi,2,invertida,1.0,0.0,0.004091957
+CNN-RNN,roi,2,solo finales,1.0,0.0,0.00021781081
+CNN-RNN,roi,2,solo neutros,1.0,0.0,0.003728546
+CNN-RNN,roi,2,último repetido,1.0,0.0,0.00029750873
+CNN-RNN,roi,2,barajada,1.0,0.0,0.0022818241
+CNN-RNN,roi,3,original,1.0,0.0,0.0
+CNN-RNN,roi,3,invertida,1.0,0.0,0.0099316435
+CNN-RNN,roi,3,solo finales,1.0,0.0,0.00026318058
+CNN-RNN,roi,3,solo neutros,1.0,0.0,0.009075794
+CNN-RNN,roi,3,último repetido,1.0,0.0,0.000481168
+CNN-RNN,roi,3,barajada,1.0,0.0,0.0042787567
+CNN-RNN,roi,4,original,1.0,0.0,0.0
+CNN-RNN,roi,4,invertida,1.0,0.0,0.0047864625
+CNN-RNN,roi,4,solo finales,1.0,0.0,0.00020945696
+CNN-RNN,roi,4,solo neutros,1.0,0.0,0.003768167
+CNN-RNN,roi,4,último repetido,1.0,0.0,0.00030348133
+CNN-RNN,roi,4,barajada,1.0,0.0,0.0024557926
+CNN-LSTM,roi,42,original,0.9440559440559442,0.0,0.0
+CNN-LSTM,roi,42,invertida,0.9440559440559442,0.0,0.006010824
+CNN-LSTM,roi,42,solo finales,0.9440559440559442,0.0,0.0013079641
+CNN-LSTM,roi,42,solo neutros,0.9440559440559442,0.0,0.011830182
+CNN-LSTM,roi,42,último repetido,0.9440559440559442,0.0,0.0015123225
+CNN-LSTM,roi,42,barajada,0.944055944055944,0.0,0.0022775508
+CNN-LSTM,roi,1,original,1.0,0.0,0.0
+CNN-LSTM,roi,1,invertida,1.0,0.0,0.00057816127
+CNN-LSTM,roi,1,solo finales,1.0,0.0,0.00013385786
+CNN-LSTM,roi,1,solo neutros,1.0,0.0,0.001237064
+CNN-LSTM,roi,1,último repetido,1.0,0.0,8.385853e-05
+CNN-LSTM,roi,1,barajada,1.0,0.0,0.00041927592
+CNN-LSTM,roi,2,original,1.0,0.0,0.0
+CNN-LSTM,roi,2,invertida,1.0,0.0,0.00031474666
+CNN-LSTM,roi,2,solo finales,1.0,0.0,0.00016541991
+CNN-LSTM,roi,2,solo neutros,1.0,0.0,0.00028846573
+CNN-LSTM,roi,2,último repetido,1.0,0.0,0.0014729456
+CNN-LSTM,roi,2,barajada,1.0,0.0,0.00016751685
+CNN-LSTM,roi,3,original,1.0,0.0,0.0
+CNN-LSTM,roi,3,invertida,1.0,0.0,0.000541812
+CNN-LSTM,roi,3,solo finales,1.0,0.0,0.0002273739
+CNN-LSTM,roi,3,solo neutros,1.0,0.0,0.0007611462
+CNN-LSTM,roi,3,último repetido,1.0,0.0,0.00023577307
+CNN-LSTM,roi,3,barajada,1.0,0.0,0.00024425224
+CNN-LSTM,roi,4,original,1.0,0.0,0.0
+CNN-LSTM,roi,4,invertida,1.0,0.0,0.00073643524
+CNN-LSTM,roi,4,solo finales,1.0,0.0,7.495912e-05
+CNN-LSTM,roi,4,solo neutros,1.0,0.0,0.00076996424
+CNN-LSTM,roi,4,último repetido,1.0,0.0,0.00010757455
+CNN-LSTM,roi,4,barajada,1.0,0.0,0.00041404497
+CNN-Transformer,roi,42,original,0.9440559440559442,0.0,0.0
+CNN-Transformer,roi,42,invertida,0.9440559440559442,0.0,0.00017792772
+CNN-Transformer,roi,42,solo finales,0.9440559440559442,0.0,0.0009094052
+CNN-Transformer,roi,42,solo neutros,0.9440559440559442,0.0,0.0049230806
+CNN-Transformer,roi,42,último repetido,0.9440559440559442,0.0,0.0013757171
+CNN-Transformer,roi,42,barajada,0.944055944055944,0.0,8.762983e-05
+CNN-Transformer,roi,1,original,1.0,0.0,0.0
+CNN-Transformer,roi,1,invertida,1.0,0.0,2.7313372e-05
+CNN-Transformer,roi,1,solo finales,1.0,0.0,0.00017331274
+CNN-Transformer,roi,1,solo neutros,1.0,0.0,0.0005008699
+CNN-Transformer,roi,1,último repetido,1.0,0.0,0.00017796001
+CNN-Transformer,roi,1,barajada,1.0,0.0,1.2564706e-05
+CNN-Transformer,roi,2,original,1.0,0.0,0.0
+CNN-Transformer,roi,2,invertida,1.0,0.0,0.00046366098
+CNN-Transformer,roi,2,solo finales,1.0,0.0,0.005611742
+CNN-Transformer,roi,2,solo neutros,1.0,0.0,0.0040113567
+CNN-Transformer,roi,2,último repetido,1.0,0.0,0.0054962966
+CNN-Transformer,roi,2,barajada,1.0,0.0,0.00024086602
+CNN-Transformer,roi,3,original,1.0,0.0,0.0
+CNN-Transformer,roi,3,invertida,1.0,0.0,0.0006979359
+CNN-Transformer,roi,3,solo finales,1.0,0.0,0.006340626
+CNN-Transformer,roi,3,solo neutros,0.9440559440559441,0.05555555555555555,0.010169154
+CNN-Transformer,roi,3,último repetido,1.0,0.0,0.0064240056
+CNN-Transformer,roi,3,barajada,1.0,0.0,0.00033148867
+CNN-Transformer,roi,4,original,1.0,0.0,0.0
+CNN-Transformer,roi,4,invertida,1.0,0.0,0.00035256613
+CNN-Transformer,roi,4,solo finales,1.0,0.0,0.0032454196
+CNN-Transformer,roi,4,solo neutros,1.0,0.0,0.01626108
+CNN-Transformer,roi,4,último repetido,1.0,0.0,0.0033564826
+CNN-Transformer,roi,4,barajada,1.0,0.0,0.00021844174

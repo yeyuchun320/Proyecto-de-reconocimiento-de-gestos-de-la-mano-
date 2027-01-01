@@ -1,0 +1,193 @@
+\documentclass[10pt,twocolumn,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,top=1.55cm,bottom=1.55cm,left=1.55cm,right=1.55cm,columnsep=0.62cm]{geometry}
+\usepackage{graphicx,booktabs,array,amsmath,siunitx,caption,enumitem,hyperref,xcolor,placeins}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{1em}\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=*}
+\sisetup{output-decimal-marker={,}}
+\title{\vspace{-1.0cm}\bfseries Comparación de arquitecturas de aprendizaje profundo para clasificar gestos de mano mediante vídeo}
+\author{\textbf{Yuchun Ye Wang}\\Grado en Ciberseguridad e Inteligencia Artificial, Universidad de Málaga\\\texttt{[correo institucional]}}
+\date{Curso 2026--2027}
+\begin{document}
+\twocolumn[
+\maketitle
+\vspace{-0.7cm}
+\begin{abstract}
+Este trabajo compara cuatro arquitecturas de aprendizaje profundo para clasificar tres gestos de la mano: piedra, papel y tijera. Se implementaron una CNN, CNN-RNN, CNN-LSTM y CNN-Transformer Encoder, usando tanto el fotograma completo como una región de interés (ROI) alrededor de la mano. El conjunto propio contiene 108 vídeos, grabados por una sola persona con la mano izquierda. La evaluación principal se realizó por sesiones y con cinco semillas. En la sesión \texttt{s05}, la accuracy media fue del 91,11--95,56\,\% con fotograma completo y del 96,67--98,89\,\% con ROI. En una segunda sesión, \texttt{s06}, los resultados fueron también elevados, aunque no permiten afirmar que el sistema funcione con personas distintas. Las pruebas temporales mostraron que invertir o barajar los fotogramas apenas cambia las predicciones y que incluso los primeros instantes contienen información suficiente para clasificar. Por ello, el sistema reconoce principalmente posturas visibles en vídeo y todavía no demuestra que haya aprendido el movimiento del gesto. Se analizan también la calidad de los recortes, la estabilidad entre semillas y el coste de inferencia.
+\end{abstract}
+\textbf{Palabras clave:} aprendizaje profundo, CNN, RNN, LSTM, Transformer, visión artificial, vídeo, ROI.
+\vspace{0.25cm}
+]
+
+\section{Introducción}
+El reconocimiento de gestos de la mano es una tarea de visión artificial. Una cámara recoge imágenes y un modelo intenta asignar a cada imagen o vídeo una categoría. En este proyecto se eligieron tres gestos sencillos: \emph{piedra}, que corresponde a un puño cerrado; \emph{papel}, que corresponde a la mano abierta; y \emph{tijera}, que se representa con dos dedos extendidos.
+
+El interés del problema está en comparar modelos que procesan la imagen de distintas maneras. Una red convolucional (CNN) aprende patrones visuales, como bordes, formas y zonas de la mano. Una red recurrente (RNN) procesa una secuencia manteniendo información de pasos anteriores. La LSTM es una variante de la RNN que utiliza puertas para conservar o descartar información. Por último, el Transformer Encoder emplea atención para relacionar diferentes elementos de una secuencia \cite{elman,hochreiter,vaswani}.
+
+La pregunta principal es: \textbf{¿añadir procesamiento temporal mejora la clasificación frente a utilizar solamente información visual?} También se estudia si recortar la mano (ROI, \emph{Region of Interest}) ayuda a los modelos al reducir el fondo de la imagen.
+
+Los objetivos concretos son: (1) construir un conjunto de vídeos propio; (2) implementar y comparar cuatro arquitecturas; (3) comparar fotogramas completos y recortes ROI; (4) estudiar el efecto de algunos hiperparámetros y técnicas de regularización; y (5) analizar si las predicciones dependen realmente del orden temporal.
+
+\section{Datos y métodos}
+\subsection{Conjunto de datos}
+Se grabaron 108 vídeos: 36 de piedra, 36 de papel y 36 de tijera. Todos fueron grabados por el mismo participante y utilizando la mano izquierda. Se organizaron en seis sesiones de grabación. La partición principal utilizó las sesiones \texttt{s01}, \texttt{s02} y \texttt{s04} para entrenamiento (72 vídeos), \texttt{s03} para validación (18 vídeos) y \texttt{s05} para test (18 vídeos). La sesión \texttt{s06} (18 vídeos) se utilizó después como comprobación adicional.
+
+La separación por sesiones es importante: si se repartieran fotogramas aleatorios de un mismo vídeo entre entrenamiento y test, el modelo podría ver imágenes casi iguales durante ambas fases. Separar sesiones reduce ese riesgo. Aun así, \texttt{s05} ya había sido utilizada durante la auditoría de una versión anterior, por lo que no debe describirse como un test completamente desconocido.
+
+Cada sesión de test contiene seis vídeos por clase. Por tanto, un solo vídeo equivale a 1/18, es decir, 5,56 puntos porcentuales de accuracy. Las cinco semillas representan cinco entrenamientos con inicializaciones diferentes, pero no cinco conjuntos de test independientes.
+
+\subsection{Preprocesamiento}
+Cada vídeo se transforma en una secuencia de $T=20$ fotogramas seleccionados de forma equiespaciada durante sus dos segundos. Las imágenes se convierten a RGB y se ajustan a $112\times112$ píxeles mediante \emph{letterbox}. Este método añade bandas cuando es necesario, en lugar de deformar la imagen. Finalmente, los valores de los píxeles se normalizan al intervalo $[-1,1]$:
+\[
+x' = 2\frac{x}{255}-1.
+\]
+Se compararon dos entradas. En la entrada \textbf{completa}, el modelo recibe el fotograma entero. En la entrada \textbf{ROI}, se detecta la mano, se calcula una caja que la rodea, se añade un margen y se recorta la región antes de redimensionarla. La intención es que la mano ocupe una parte mayor de la imagen.
+
+\subsection{Arquitecturas}
+La CNN actúa como referencia espacial: procesa los fotogramas y combina sus predicciones para obtener una clase por vídeo. En los modelos CNN-RNN y CNN-LSTM, la CNN extrae primero un vector de características de cada fotograma y la red recurrente procesa la secuencia de vectores. En CNN-Transformer, esos vectores se procesan con un Transformer Encoder y codificación posicional, que informa al modelo del orden de los fotogramas.
+
+La comparación se diseñó para mantener el mismo conjunto de datos y las mismas particiones. De esta forma, las diferencias observadas se pueden relacionar con la arquitectura y el tipo de entrada, aunque el tamaño reducido del conjunto limita la fuerza de las conclusiones.
+
+\subsection{Entrenamiento y evaluación}
+Los modelos se entrenaron con PyTorch y el optimizador Adam. Se utilizaron entropía cruzada, aumentos de datos, Weight Decay, recorte de gradiente y Early Stopping. Este último detiene el entrenamiento cuando la pérdida de validación deja de mejorar durante varias épocas, evitando continuar entrenando sin beneficio claro. Se conservaron los mejores pesos según validación.
+
+Las métricas principales fueron accuracy y F1 macro. Accuracy indica la proporción total de vídeos clasificados correctamente. F1 macro calcula el F1 de cada clase y después promedia los tres valores, dando el mismo peso a piedra, papel y tijera. También se revisaron matrices de confusión, variación entre semillas, tiempo de inferencia y número de parámetros.
+
+\section{Experimentos y resultados}
+\subsection{Comparación principal}
+La Tabla~\ref{tab:principal} muestra la media de cinco semillas en \texttt{s05}. Con fotograma completo, CNN-LSTM obtiene la mayor accuracy (95,56\,\%). Con ROI, CNN-RNN, CNN-LSTM y CNN-Transformer alcanzan 98,89\,\%. En este conjunto pequeño, 98,89\,\% equivale a 17 aciertos de 18 vídeos por semilla en promedio; no significa que el modelo vaya a obtener ese resultado en cualquier cámara o participante.
+
+\begin{table}[t]
+\centering
+\caption{Accuracy media en \texttt{s05}, cinco semillas.}
+\label{tab:principal}
+\small
+\begin{tabular}{lcc}
+\toprule
+Modelo & Completa & ROI\\
+\midrule
+CNN & 91,11 & 96,67\\
+CNN-RNN & 93,33 & 98,89\\
+CNN-LSTM & 95,56 & 98,89\\
+CNN-Transformer & 94,44 & 98,89\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La diferencia entre arquitecturas es pequeña. Por ejemplo, los tres modelos temporales con ROI empatan en accuracy. No sería correcto afirmar que el Transformer es mejor que la LSTM o que la RNN con estos datos. La desviación entre semillas también importa: CNN con fotograma completo presenta una desviación de 8,43 puntos, mientras que CNN-LSTM completa y los modelos temporales con ROI presentan 2,48 puntos. Esto indica que algunos resultados dependen de la inicialización.
+
+\subsection{Resultados en una segunda sesión}
+La sesión \texttt{s06} se evaluó como comprobación adicional. En la configuración base, CNN completa y CNN-Transformer completa alcanzaron 100\,\%; CNN-RNN completa obtuvo 97,78\,\% y CNN-LSTM completa 98,89\,\%. Con ROI, CNN obtuvo 98,89\,\% y los tres modelos temporales llegaron al 100\,\%. Son resultados positivos, pero \texttt{s06} procede del mismo participante y de un entorno de grabación similar. Por tanto, demuestra estabilidad ante otra sesión, no generalización entre personas.
+
+\subsection{Matrices de confusión}
+La matriz de confusión permite ver qué clases se confunden. La diagonal representa los aciertos y los valores fuera de la diagonal representan errores. En la Fig.~\ref{fig:conf} se muestran los resultados agregados de cinco semillas. Por eso aparecen 30 ejemplos por clase: son seis vídeos evaluados cinco veces, no 30 vídeos diferentes.
+
+Con fotograma completo, piedra se reconoce correctamente en las cuatro arquitecturas. El error más repetido es un vídeo de papel que se clasifica como tijera en las cuatro. En la CNN completa también aparecen errores de tijera clasificada como piedra. Con ROI se reducen varios de estos errores, aunque no desaparecen todos. La figura permite ver que los fallos no se distribuyen por igual: algunos vídeos concretos son difíciles para casi todos los modelos.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{confusion_test.png}
+\caption{Matrices de confusión de \texttt{s05}, agregadas sobre cinco semillas. Arriba: fotograma completo. Abajo: ROI.}
+\label{fig:conf}
+\end{figure*}
+
+\subsection{¿Aporta información el recorte ROI?}
+En \texttt{s05}, ROI mejora la accuracy entre 3,33 y 5,56 puntos según la arquitectura. Sin embargo, en \texttt{s06} la mejora es menor: varía entre una ligera reducción y 2,22 puntos de aumento. En el análisis dejando una sesión fuera, ROI suele obtener valores altos, pero la diferencia depende de qué sesión se excluye.
+
+La inspección de los recortes encontró varios problemas. En algunos vídeos de papel y tijera, la cara seguía apareciendo dentro de la ROI. También se observaron cajas de distinto tamaño entre clases, bordes negros y dos recortes que cortaban parte de la mano. Por tanto, ROI no elimina necesariamente todo el fondo ni garantiza un encuadre uniforme. Sus resultados son prometedores, pero sería necesario corregir y revisar todos los recortes antes de afirmar que esta entrada es siempre mejor.
+
+\subsection{Sensibilidad al tiempo}
+Para comprobar si los modelos aprendían el movimiento, se modificó el orden de los fotogramas. Se probaron secuencias originales, invertidas y barajadas, además de utilizar solo los fotogramas finales o los primeros fotogramas considerados neutros. Si un modelo aprende la dinámica, cambiar el orden debería afectar a sus predicciones.
+
+Los cambios fueron pequeños. En CNN-RNN completa, invertir la secuencia cambió el 3,33\,\% de las predicciones y produjo una variación media de probabilidad de 0,0256. En CNN-Transformer completa, la inversión no cambió las clases predichas. Los modelos con ROI también fueron muy estables ante estas modificaciones. Además, usar solo los fotogramas neutros mantuvo un F1 elevado: por ejemplo, 0,9325 en CNN-RNN completa y 0,9776 en CNN-Transformer ROI.
+
+Estos resultados son importantes: el modelo puede reconocer la postura antes de que se complete la transición. Por tanto, no hay evidencia suficiente de que haya aprendido el movimiento temporal; parece utilizar sobre todo la forma de la mano que ya aparece en las imágenes.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{sensibilidad_temporal.png}
+\caption{F1 macro bajo distintas modificaciones temporales. Los resultados próximos al original indican poca dependencia del orden de los fotogramas.}
+\label{fig:temporal}
+\end{figure*}
+
+\subsection{Optimización, regularización y coste}
+Se probaron cambios en longitud de secuencia, Dropout, tasa de aprendizaje, dimensión oculta y activación del Transformer. En validación, varias configuraciones alcanzaron F1 igual o muy próximo a 1, por lo que esta partición no permitió distinguir con claridad los mejores ajustes. Las configuraciones ajustadas tampoco mejoraron de forma consistente el test respecto a la configuración base. Esto muestra que una validación saturada puede ser poco útil para elegir entre modelos.
+
+La ablación de regularización comparó el entrenamiento completo con variantes sin aumentos, sin Weight Decay o sin Early Stopping. En fotograma completo, la accuracy de validación fue 100\,\% en casi todas las variantes. En ROI, los resultados fueron más bajos y las diferencias pequeñas. No se puede atribuir una mejora clara a eliminar una técnica; los resultados dependen también del modelo y de la calidad del recorte.
+
+La inferencia aislada del modelo se situó aproximadamente entre 1,26 y 2,07 ms por clip en la comparación base. Son tiempos del modelo, no del sistema completo con cámara y MediaPipe. El detector de manos añade un coste mucho mayor, por lo que la latencia real de la aplicación depende especialmente de la detección y del procesamiento de vídeo.
+
+
+\subsection{Estabilidad entre semillas y análisis por vídeo}
+Una semilla controla la inicialización aleatoria del entrenamiento. Al cambiarla, los pesos iniciales y el orden de algunos procesos pueden variar, por lo que un modelo puede obtener resultados distintos aunque los datos sean los mismos. En \texttt{s05}, la CNN con fotograma completo fue la más variable: su accuracy media fue 91,11\,\% y su desviación estándar 8,43 puntos. En cambio, CNN-LSTM completa obtuvo 95,56\,\% con desviación de 2,48 puntos. Para ROI, CNN-RNN, CNN-LSTM y CNN-Transformer alcanzaron 98,89\,\% de media y 2,48 puntos de desviación. La desviación no debe confundirse con un intervalo de confianza sobre personas: solo resume la variación de cinco entrenamientos sobre los mismos 18 vídeos.
+
+La revisión de aciertos por vídeo permite entender mejor estas cifras. En piedra, los modelos acertaron prácticamente todos los ejemplos de la sesión principal. En papel, destaca un vídeo difícil que varias arquitecturas confunden de forma repetida con tijera cuando se utiliza la imagen completa. En tijera, la CNN completa presenta más errores que los modelos temporales. Con ROI se corrigen algunos de esos fallos, pero un recorte defectuoso puede introducir otro tipo de error. Esta inspección es útil porque una accuracy global no explica qué ejemplos son problemáticos ni si los errores se concentran en una clase.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.93\textwidth]{estabilidad_semillas.png}
+\caption{Resumen de la estabilidad de F1 entre semillas y sesiones. La variación observada debe interpretarse teniendo en cuenta que las semillas comparten los mismos vídeos.}
+\label{fig:estabilidad}
+\end{figure*}
+
+\subsection{Curvas de entrenamiento y validación}
+Las curvas de pérdida y accuracy ayudan a observar cómo aprende el modelo. La pérdida mide cuánto se equivoca el modelo según la función de entrenamiento; la accuracy indica qué proporción de ejemplos clasifica correctamente. En las curvas de la semilla 42 se observa que la accuracy de entrenamiento suele subir rápidamente. En validación aparecen oscilaciones, especialmente en CNN y CNN-Transformer con fotograma completo. Esto es esperable cuando la validación contiene pocos vídeos: un único cambio de predicción altera la métrica de forma visible.
+
+En algunos modelos, la pérdida de validación no disminuye de forma suave aunque la accuracy se mantenga alta. No es una contradicción: la accuracy solo comprueba si gana la clase correcta, mientras que la pérdida también tiene en cuenta la confianza de las probabilidades. Un modelo puede acertar la clase, pero asignarle una probabilidad poco alta y, por tanto, mantener una pérdida mayor. Por este motivo se utilizaron tanto la pérdida como F1 macro para seguir el entrenamiento y seleccionar checkpoints.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{curvas_semilla42.png}
+\caption{Curvas de pérdida y accuracy para la semilla 42. Las oscilaciones de validación reflejan en parte el reducido número de vídeos.}
+\label{fig:curvas}
+\end{figure*}
+
+\subsection{Búsqueda de hiperparámetros y regularización}
+La búsqueda de hiperparámetros estudió la longitud de secuencia ($T=10,20,30$), Dropout, tasa de aprendizaje, dimensión oculta y activación de la red feed-forward del Transformer. Se mantuvo una estrategia sencilla: cambiar un factor cada vez y comparar los resultados de validación. En la entrada completa, el F1 de validación alcanzó 1,00 en muchas configuraciones, tanto en la CNN como en varios modelos temporales. Cuando muchas alternativas obtienen el mismo F1, esa métrica deja de ser suficiente para elegir. Se revisó entonces la pérdida de validación como criterio adicional, pero la diferencia de pérdida tampoco garantiza una mejor generalización.
+
+En ROI, los valores de validación fueron algo inferiores y las variaciones entre configuraciones fueron pequeñas. Por ejemplo, CNN-Transformer obtuvo F1 de validación cercano a 0,96 en varias variantes. No se encontró una modificación que mejorase de forma consistente todos los modelos y ambas entradas. Por ello, no se presenta la búsqueda como una optimización definitiva, sino como un análisis exploratorio de sensibilidad a los parámetros.
+
+La regularización busca evitar que el modelo memorice los ejemplos de entrenamiento. Los aumentos de datos generan variaciones de las imágenes; Weight Decay penaliza pesos excesivamente grandes; y Early Stopping evita entrenar durante demasiado tiempo cuando la validación deja de mejorar. En la ablación realizada, quitar una técnica no produjo una mejora general. Con fotograma completo, la validación ya estaba saturada; con ROI, los cambios fueron pequeños y dependieron de la arquitectura. La conclusión práctica es que, con este conjunto reducido, no se puede atribuir a una técnica concreta una mejora robusta.
+
+\subsection{Coste del modelo frente al coste de la aplicación}
+El tiempo de inferencia del clasificador se midió por clip y se situó aproximadamente entre 1,26 y 2,07 ms en la comparación base. Los modelos temporales no fueron mucho más lentos que la CNN en esta prueba. Sin embargo, este dato no equivale al tiempo de respuesta de la aplicación completa. La aplicación también debe capturar el vídeo, decodificar fotogramas, preparar la secuencia y, en el caso de ROI, ejecutar MediaPipe para localizar la mano.
+
+MediaPipe detecta 21 puntos de referencia de la mano y permite dibujar el esqueleto y una caja alrededor de ella \cite{mediapipe}. Esta detección ayuda a visualizar dónde se encuentra la mano, pero no garantiza que el clasificador reconozca correctamente el gesto. La aplicación local basada en OpenCV utiliza el modelo exportado y muestra los puntos como información visual. Es importante mantener separado el fotograma original que entra al clasificador de la imagen anotada que se muestra en pantalla, para que las líneas y los puntos dibujados no alteren la entrada del modelo.
+
+En las pruebas de la aplicación se observó además que MediaPipe podía detectar la mano derecha, pero el clasificador no siempre reconocía bien sus gestos. Esto es coherente con el conjunto de entrenamiento, que contiene exclusivamente la mano izquierda. La detección de una mano no significa que el clasificador haya aprendido todas las orientaciones y variantes posibles. Por tanto, la aplicación debe considerarse un prototipo para las condiciones de captura estudiadas, no un producto general para cualquier usuario.
+
+\subsection{Comprobación adicional con la sesión nueva}
+La matriz de confusión de \texttt{s06} permite comprobar si los aciertos elevados se mantienen en otra grabación. La mayoría de las arquitecturas presentan una diagonal muy marcada, con pocos errores. En varias configuraciones la clasificación fue perfecta en los 18 vídeos de esa sesión. Aunque es un resultado favorable, 18 ejemplos siguen siendo una muestra pequeña. Además, la sesión nueva no incorpora una persona distinta ni una mano distinta. La prueba informa sobre la repetibilidad entre sesiones del mismo participante, pero no sobre la variación entre usuarios.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.93\textwidth]{confusion_test_nuevo.png}
+\caption{Matrices de confusión de la sesión adicional \texttt{s06}, agregadas sobre cinco semillas.}
+\label{fig:confnew}
+\end{figure*}
+
+\section{Discusión y conclusiones}
+Se han implementado cuatro arquitecturas y se ha comparado el uso de fotogramas completos con recortes ROI. En \texttt{s05}, CNN-LSTM obtiene el mejor resultado con imagen completa (95,56\,\%), mientras que los tres modelos temporales con ROI alcanzan 98,89\,\%. No obstante, las diferencias equivalen a uno o pocos vídeos y no permiten declarar una arquitectura ganadora.
+
+El recorte ROI mejora los resultados en la sesión principal, pero la mejora no es igual en todas las sesiones. Además, la revisión visual detectó recortes imperfectos. Por tanto, la ROI es una alternativa interesante, aunque necesita una auditoría más completa.
+
+La conclusión más importante procede de las pruebas temporales: invertir o barajar los fotogramas apenas modifica las predicciones y los primeros instantes ya permiten reconocer las clases. El sistema debe describirse con rigor como un clasificador de posturas de la mano en vídeos, no como un reconocedor de movimientos dinámicos plenamente demostrado.
+
+El trabajo tiene limitaciones claras: solo hay un participante, se utilizó únicamente la mano izquierda, el número de vídeos es reducido y las sesiones se grabaron en condiciones parecidas. Además, la aplicación local muestra la detección de MediaPipe, pero la clasificación debe evaluarse con el mismo preprocesamiento y protocolo que el modelo experimental.
+
+Como trabajo futuro se propone grabar gestos que comiencen realmente en posición neutra y requieran analizar el movimiento; incorporar más participantes, ambas manos, fondos e iluminaciones diferentes; corregir los recortes ROI; reservar un test con personas no vistas; y añadir una opción para rechazar gestos desconocidos. En el alcance actual, la CNN completa ofrece una solución sencilla y razonable, mientras que ROI muestra potencial, pero no una ventaja universal.
+
+\section*{Referencias}
+\begin{thebibliography}{9}\small
+\bibitem{elman} J. L. Elman, ``Finding structure in time,'' \emph{Cognitive Science}, vol. 14, no. 2, pp. 179--211, 1990.
+\bibitem{hochreiter} S. Hochreiter and J. Schmidhuber, ``Long short-term memory,'' \emph{Neural Computation}, vol. 9, no. 8, pp. 1735--1780, 1997.
+\bibitem{vaswani} A. Vaswani et al., ``Attention is all you need,'' in \emph{Advances in Neural Information Processing Systems}, 2017.
+\bibitem{mediapipe} F. Zhang et al., ``MediaPipe Hands: On-device real-time hand tracking,'' arXiv:2006.10214, 2020.
+\bibitem{dl26} L. Franco, \emph{Laboratorio 6: Proyecto Individual}, Aprendizaje Profundo, Universidad de Málaga, curso 2026--2027.
+\end{thebibliography}
+\end{document}
